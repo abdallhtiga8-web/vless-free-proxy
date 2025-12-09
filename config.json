@@ -1,0 +1,40 @@
+{
+  "inbounds": [
+    {
+      "port": 8080, // يجب أن يتطابق مع المنفذ 8080 في Dockerfile و Render
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "YOUR_NEW_UUID_HERE", 
+            "decryption": "none"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "tcp", 
+        "security": "none", // لا نستخدم TLS هنا، بل سنعتمد على Fastly
+        "tcpSettings": {
+          "header": {
+            "type": "http",
+            "request": {
+              // هذا هو المسار السري الطويل المستخدم في VLESS/XHTTP
+              "path": ["/FREE_SHADOW_ZEDMODEON_PATH_SECRET"], 
+              "headers": {
+                // هذا هو القناع (الكلمة السرية) الذي ستستخدمه Fastly
+                "Host": ["biantooZedmodeonyour-name.global.ssl.fastly.net"] 
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom", 
+      "settings": {}
+    }
+  ]
+}
